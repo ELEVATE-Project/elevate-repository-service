@@ -1,5 +1,6 @@
 'use strict'
 
 module.exports = {
-	...require('./sampleActivity'),
+    ...require('./sampleActivity'),
+    ...require('./googleDriveSync'),
 }

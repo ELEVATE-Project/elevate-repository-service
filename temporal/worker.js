@@ -11,7 +11,7 @@ const TASK_QUEUE = process.env.TEMPORAL_TASK_QUEUE || 'elevate-repository-queue'
 
 async function run() {
 	const worker = await Worker.create({
-		workflowsPath: require.resolve('./workflows/sampleWorkflow'),
+		workflowsPath: require.resolve('./workflows/index.js'), 
 		activities,
 		taskQueue: TASK_QUEUE,
 	})
