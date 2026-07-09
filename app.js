@@ -12,6 +12,7 @@ const fileUpload = require('express-fileupload')
 const cors = require('cors')
 const fs = require('fs')
 const path = require('path')
+const { connectTemporal } = require('./config/temporal');
 
 // ─── Global paths ──────────────────────────────────────────────────────────────
 global.PROJECT_ROOT_DIRECTORY = __dirname
@@ -81,8 +82,22 @@ if (!fs.existsSync('./tmp')) {
 
 // ─── Start server ─────────────────────────────────────────────────────────────
 const PORT = process.env.APPLICATION_PORT || 3000
-app.listen(PORT, () => {
-	console.log(`Server running on port ${PORT} [${process.env.APPLICATION_ENV || 'development'}]`)
-})
+
+async function startServer() {
+    try {
+        // Initialize Temporal Client connection before accepting requests
+        await connectTemporal()
+        console.log('Temporal Client connected successfully')
+
+        app.listen(PORT, () => {
+            console.log(`Server running on port ${PORT} [${process.env.APPLICATION_ENV || 'development'}]`)
+        })
+    } catch (error) {
+        console.error('Failed to initialize Temporal Client during startup:', error)
+        process.exit(1)
+    }
+}
+
+startServer()
 
 module.exports = app

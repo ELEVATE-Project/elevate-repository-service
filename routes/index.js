@@ -83,12 +83,13 @@ const routeHandler = async (req, res) => {
 			...(result.count !== undefined && { count: result.count }),
 		})
 	} catch (error) {
-		console.error('Route handler error:', error)
-		return res.status(HTTP_STATUS_CODE.internal_server_error.status).json({
-			message: error.message || CONSTANTS.apiResponses.INTERNAL_SERVER_ERROR,
-			status: HTTP_STATUS_CODE.internal_server_error.status,
-		})
-	}
+        console.error('Route handler error:', error)
+        const errorStatus = error.status || HTTP_STATUS_CODE.internal_server_error.status;
+        return res.status(errorStatus).json({
+            message: error.message || CONSTANTS.apiResponses.INTERNAL_SERVER_ERROR,
+            status: errorStatus,
+        })
+    }
 }
 
 // Route patterns
